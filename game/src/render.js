@@ -828,9 +828,9 @@ export function render(g, s) {
   // crisis headline
   const inc = incoming(s);
   const head = inc >= s.hp ? `${inc} INCOMING — ${s.hp} HP — BLOCK OR BURN` : `${inc} INCOMING · ${s.hp} HP · ${s.block} BLOCK`;
-  rr(g, 262, 126, 756, 66, 12); g.fillStyle = inc >= s.hp ? '#d81f30' : 'rgba(12,10,30,.88)'; g.fill();
+  rr(g, 308, 126, 704, 66, 12); g.fillStyle = inc >= s.hp ? '#d81f30' : 'rgba(12,10,30,.88)'; g.fill();
   g.strokeStyle = '#ffe9a8'; g.lineWidth = 3; g.stroke();
-  txt(g, head, 640, 160, 38, '#fff', 'center');
+  txt(g, head, 660, 160, 32, '#fff', 'center');
 
   heroFigure(g, s);
 
@@ -881,7 +881,7 @@ export function render(g, s) {
       const math = sel.hits ? `${sel.name} ${per}×${sel.hits}=${total}${total >= target.hp ? ` LETHAL +${total - target.hp}` : ''}` : `${sel.name} ${total} DMG`;
       rr(g, 228, 230, 824, 70, 14); g.fillStyle = '#fff3cf'; g.fill();
       g.strokeStyle = '#d81f30'; g.lineWidth = 4; g.stroke();
-      txt(g, math, 640, 266, 46, '#8a1220', 'center');
+      txt(g, math, 640, 266, 40, '#8a1220', 'center');
     }
   }
   chip(g, 34, 140, 'ENCORE METER: full = next card x2', GOLD);
