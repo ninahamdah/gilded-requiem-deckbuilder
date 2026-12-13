@@ -22,7 +22,7 @@ function chip(g, x, y, label, color) {
 
 function backdrop(g, s) {
   const sky = g.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, '#171233'); sky.addColorStop(.55, '#2a1a44'); sky.addColorStop(.78, '#5a2a3a'); sky.addColorStop(1, '#1a1024');
+  sky.addColorStop(0, '#5a4496'); sky.addColorStop(.55, '#9a5280'); sky.addColorStop(.78, '#e07a4a'); sky.addColorStop(1, '#5e2a4e');
   g.fillStyle = sky; g.fillRect(0, 0, W, H);
   // dawn glow + moon
   const glow = g.createRadialGradient(1080, 560, 40, 1080, 560, 520);
@@ -40,7 +40,7 @@ function backdrop(g, s) {
   g.lineTo(W, 560); g.lineTo(0, 560); g.fill();
   // bright center-stage wash so figures pop at thumbnail size
   const wash = g.createRadialGradient(640, 392, 60, 640, 392, 620);
-  wash.addColorStop(0, 'rgba(255,226,170,.34)'); wash.addColorStop(.55, 'rgba(255,190,120,.15)');
+  wash.addColorStop(0, 'rgba(255,240,200,.62)'); wash.addColorStop(.55, 'rgba(255,210,140,.34)');
   wash.addColorStop(1, 'rgba(255,190,120,0)');
   g.fillStyle = wash; g.fillRect(120, 180, 1040, 410);
   // opera boxes + organ pipes behind the fight
@@ -92,7 +92,7 @@ function backdrop(g, s) {
     g.fillStyle = GOLD; g.beginPath(); g.arc(cx, cy, 5, 0, 7); g.fill();
   }
   const stageGlow = g.createRadialGradient(640, 380, 60, 640, 380, 560);
-  stageGlow.addColorStop(0, 'rgba(255,224,160,.52)'); stageGlow.addColorStop(.6, 'rgba(255,180,100,.24)'); stageGlow.addColorStop(1, 'rgba(255,170,90,0)');
+  stageGlow.addColorStop(0, 'rgba(255,244,210,.78)'); stageGlow.addColorStop(.6, 'rgba(255,205,130,.42)'); stageGlow.addColorStop(1, 'rgba(255,170,90,0)');
   g.fillStyle = stageGlow; g.fillRect(60, 90, 1160, 520);
   // giant requiem bell center-stage + banners + footlights (fill the middle)
   const bx = 640, by = 244; g.save(); g.translate(bx,by); g.scale(.5,.5); g.translate(-bx,-by);
@@ -828,9 +828,9 @@ export function render(g, s) {
   // crisis headline
   const inc = incoming(s);
   const head = inc >= s.hp ? `${inc} INCOMING — ${s.hp} HP — BLOCK OR BURN` : `${inc} INCOMING · ${s.hp} HP · ${s.block} BLOCK`;
-  rr(g, 330, 134, 620, 50, 12); g.fillStyle = inc >= s.hp ? 'rgba(120,16,24,.92)' : 'rgba(12,10,30,.88)'; g.fill();
-  g.strokeStyle = RED; g.lineWidth = 2; g.stroke();
-  txt(g, head, 640, 160, 27, '#fff', 'center');
+  rr(g, 262, 126, 756, 66, 12); g.fillStyle = inc >= s.hp ? '#d81f30' : 'rgba(12,10,30,.88)'; g.fill();
+  g.strokeStyle = '#ffe9a8'; g.lineWidth = 3; g.stroke();
+  txt(g, head, 640, 160, 38, '#fff', 'center');
 
   heroFigure(g, s);
 
@@ -878,10 +878,10 @@ export function render(g, s) {
     if (target) {
       const per = Math.floor(sel.dmg * (target.vuln ? 1.5 : 1)) + 1;
       const total = per * (sel.hits || 1);
-      const math = sel.hits ? `${sel.name} ${per}×${sel.hits} = ${total}${total >= target.hp ? ` · LETHAL +${total - target.hp} OVER` : ''}` : `${sel.name} ${total} DMG`;
-      rr(g, 340, 238, 600, 44, 12); g.fillStyle = 'rgba(12,10,30,.92)'; g.fill();
-      g.strokeStyle = GOLD; g.lineWidth = 2; g.stroke();
-      txt(g, math, 640, 261, 25, GOLD, 'center');
+      const math = sel.hits ? `${sel.name} ${per}×${sel.hits}=${total}${total >= target.hp ? ` LETHAL +${total - target.hp}` : ''}` : `${sel.name} ${total} DMG`;
+      rr(g, 228, 230, 824, 70, 14); g.fillStyle = '#fff3cf'; g.fill();
+      g.strokeStyle = '#d81f30'; g.lineWidth = 4; g.stroke();
+      txt(g, math, 640, 266, 46, '#8a1220', 'center');
     }
   }
   chip(g, 34, 140, 'ENCORE METER: full = next card x2', GOLD);
