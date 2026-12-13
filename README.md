@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/ninahamdah/gilded-requiem-deckbuilder/rank.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-roguelike-deckbuilder-game-20261212-1600)
 [![reward](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/ninahamdah/gilded-requiem-deckbuilder/reward.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600?utm_source=github&utm_medium=readme&utm_campaign=best-roguelike-deckbuilder-game-20261212-1600)
 
-**GILDED REQUIEM — 7 Acts · 44 Cards · 13 Relics**
+**BELL OF THE SEVEN ACTS — 7 Acts · 44 Cards · 13 Relics**
 
 A gilded opera roguelike deckbuilder for make.fun's "Make the best
 roguelike deckbuilder game" bounty. You are the diva of a sunken opera

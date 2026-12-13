@@ -1,4 +1,4 @@
-// GILDED REQUIEM — 7 Acts, 44 Cards, 13 Relics.
+// BELL OF THE SEVEN ACTS — 7 Acts, 44 Cards, 13 Relics.
 // Entry authored for best-roguelike-deckbuilder-game-20261212-1600: a
 // gilded opera roguelike deckbuilder in game/index.html (plain static
 // files, offline, no network). Cross 7 acts to dawn: play cards from a
@@ -11,7 +11,7 @@
 // Serve locally: node serve.ts  ->  http://localhost:8080
 // Outside the grader: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 const ENTRY = {
-  title: "GILDED REQUIEM",
+  title: "BELL OF THE SEVEN ACTS",
   competition: "best-roguelike-deckbuilder-game-20261212-1600",
   acts: 7, cards: 44, relics: 13,
   twist: "encore meter",
