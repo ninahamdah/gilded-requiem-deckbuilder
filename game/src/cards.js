@@ -1,4 +1,4 @@
-// GILDED REQUIEM — 44 cards, 13 relics, 7 acts. Title numbers are real.
+// BELL OF THE SEVEN ACTS — 44 cards, 13 relics, 7 acts. Title numbers are real.
 export const CARDS = [
   { id:'aria-strike', name:'Aria Strike', cost:1, type:'ATTACK', rarity:'COMMON', dmg:7, text:'Deal 7. Encore +1.' },
   { id:'glass-note', name:'Glass Note', cost:1, type:'ATTACK', rarity:'COMMON', dmg:8, text:'Deal 8.' },

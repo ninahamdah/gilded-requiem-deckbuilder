@@ -1,4 +1,4 @@
-// GILDED REQUIEM — boot, input, screenshot states.
+// BELL OF THE SEVEN ACTS — boot, input, screenshot states.
 import { render, W, H, cardRects, foeRects } from './render.js';
 import { coverState, startCombat, playCard, endTurn, pickReward, travel } from './world.js';
 import { STATIONS } from './cards.js';
@@ -66,4 +66,4 @@ addEventListener('keydown', e => {
   if (e.key === ' ') { e.preventDefault(); if (s.screen === 'combat' && s.selected >= 0) playCard(s, s.selected, 1); }
 });
 document.getElementById('status').textContent =
-  'Gilded Requiem: a roguelike deckbuilder. Click a card then a foe, Enter ends the turn, seven acts to dawn.';
+  'Bell of the Seven Acts: a roguelike deckbuilder. Click a card then a foe, Enter ends the turn, seven acts to dawn.';

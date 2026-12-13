@@ -1,4 +1,4 @@
-// GILDED REQUIEM — luxury-dense canvas renderer. Frame 1 is a live crisis:
+// BELL OF THE SEVEN ACTS — luxury-dense canvas renderer. Frame 1 is a live crisis:
 // top HUD strip, three foes with intents, hero left, fanned hand, steam orb,
 // END TURN, big damage math, ENCORE METER twist visible.
 import { CARDS, RELICS, STATIONS } from './cards.js';
@@ -215,8 +215,8 @@ export function foeRects(s) {
 function topHud(g, s) {
   rr(g, 14, 12, W - 28, 58, 14); g.fillStyle = 'rgba(12,10,30,.88)'; g.fill();
   g.strokeStyle = 'rgba(240,192,64,.65)'; g.lineWidth = 2; g.stroke();
-  txt(g, '♛ GILDED REQUIEM', 34, 42, 27, GOLD);
-  txt(g, `${STATIONS[s.station].name}`, 360, 42, 19, INK);
+  txt(g, '♛ BELL OF THE SEVEN ACTS', 34, 42, 27, GOLD);
+  txt(g, `${STATIONS[s.station].name}`, 438, 42, 18, INK);
   txt(g, `♥ ${s.hp}/${s.maxHp}`, 742, 42, 22, s.hp <= 20 ? RED : '#ff9a8a');
   txt(g, `● ${s.gold} GOLD`, 858, 42, 20, GOLD);
   txt(g, `DECK ${s.deck.length + s.hand.length + s.discard.length}`, 990, 42, 19, DIM);

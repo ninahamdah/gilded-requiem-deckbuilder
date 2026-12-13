@@ -1,4 +1,4 @@
-// GILDED REQUIEM — run state and combat rules. ENCORE METER is the twist.
+// BELL OF THE SEVEN ACTS — run state and combat rules. ENCORE METER is the twist.
 import { CARDS, RELICS, STATIONS, FOES, STARTER_DECK } from './cards.js';
 import { mulberry32, shuffle } from './random.js';
 
