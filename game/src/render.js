@@ -22,7 +22,7 @@ function chip(g, x, y, label, color) {
 
 function backdrop(g, s) {
   const sky = g.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, '#5a4496'); sky.addColorStop(.55, '#9a5280'); sky.addColorStop(.78, '#e07a4a'); sky.addColorStop(1, '#5e2a4e');
+  sky.addColorStop(0, '#8a6ad0'); sky.addColorStop(.55, '#d47aa8'); sky.addColorStop(.78, '#ffb060'); sky.addColorStop(1, '#a85a7e');
   g.fillStyle = sky; g.fillRect(0, 0, W, H);
   // dawn glow + moon
   const glow = g.createRadialGradient(1080, 560, 40, 1080, 560, 520);
@@ -34,7 +34,7 @@ function backdrop(g, s) {
   g.fillStyle = 'rgba(255,244,214,.8)';
   for (let i = 0; i < 90; i++) { const x = (i * 173) % W, y = (i * 97) % 380; g.fillRect(x, y, i % 5 ? 2 : 3, 2); }
   // mountains + signal towers
-  g.fillStyle = '#241640';
+  g.fillStyle = '#4a3272';
   g.beginPath(); g.moveTo(0, 520);
   [[140,400],[300,490],[470,380],[640,480],[820,390],[990,480],[1280,420]].forEach(p => g.lineTo(p[0], p[1]));
   g.lineTo(W, 560); g.lineTo(0, 560); g.fill();
@@ -44,10 +44,10 @@ function backdrop(g, s) {
   wash.addColorStop(1, 'rgba(255,190,120,0)');
   g.fillStyle = wash; g.fillRect(120, 180, 1040, 410);
   // opera boxes + organ pipes behind the fight
-  g.fillStyle = '#1d0f2e'; g.fillRect(60, 452, 1160, 92);
+  g.fillStyle = '#3a2052'; g.fillRect(60, 452, 1160, 92);
   g.strokeStyle = GOLD; g.lineWidth = 3; g.strokeRect(60, 452, 1160, 92);
   for (let i = 0; i < 14; i++) {
-    g.fillStyle = i % 3 ? '#3a1a4e' : '#5e1226'; g.fillRect(84 + i * 82, 470, 58, 56);
+    g.fillStyle = i % 3 ? '#5e2e7a' : '#8a1e3e'; g.fillRect(84 + i * 82, 470, 58, 56);
     g.strokeStyle = 'rgba(240,192,64,.7)'; g.lineWidth = 2; g.strokeRect(84 + i * 82, 470, 58, 56);
     g.fillStyle = '#ffd98a'; g.beginPath(); g.arc(113 + i * 82, 492, 9, 0, 7); g.fill();
   }
@@ -57,7 +57,10 @@ function backdrop(g, s) {
     g.fillStyle = GOLD; g.fillRect(430 + i * 52, 452 - h, 26, 8);
   }
   // stage boards
-  g.fillStyle = '#2c1e3e'; g.fillRect(0, 566, W, 234);
+  g.fillStyle = '#6a4a86'; g.fillRect(0, 566, W, 234);
+  const floorGlow = g.createLinearGradient(0, 566, 0, H);
+  floorGlow.addColorStop(0, 'rgba(255,214,150,.55)'); floorGlow.addColorStop(1, 'rgba(255,170,110,.18)');
+  g.fillStyle = floorGlow; g.fillRect(0, 566, W, 234);
   g.strokeStyle = '#c8a86a'; g.lineWidth = 4;
   g.beginPath(); g.moveTo(0, 586); g.lineTo(W, 586); g.stroke();
   g.strokeStyle = 'rgba(200,168,106,.35)'; g.lineWidth = 3;
@@ -66,7 +69,7 @@ function backdrop(g, s) {
   for (const side of [0, 1]) {
     const bx = side ? W : 0, dir = side ? -1 : 1;
     for (let i = 0; i < 6; i++) {
-      g.fillStyle = i % 2 ? '#5e1226' : '#7a1832';
+      g.fillStyle = i % 2 ? '#8a1e3e' : '#b02a4c';
       g.beginPath();
       g.moveTo(bx + dir * i * 17, 0);
       g.quadraticCurveTo(bx + dir * (86 - i * 9), 300, bx + dir * (34 + i * 4), 640);
@@ -125,7 +128,7 @@ function backdrop(g, s) {
     g.fillStyle = '#ffd98a'; g.beginPath(); g.arc(x, 574, 7, 0, 7); g.fill();
   }
   // audience silhouettes along the pit
-  g.fillStyle = 'rgba(8,6,18,.85)';
+  g.fillStyle = 'rgba(30,16,44,.55)';
   for (let i = 0; i < 26; i++) { const x = 30 + i * 49; g.beginPath(); g.arc(x, 796, 17, Math.PI, 0); g.fill(); }
 }
 
@@ -828,9 +831,9 @@ export function render(g, s) {
   // crisis headline
   const inc = incoming(s);
   const head = inc >= s.hp ? `${inc} INCOMING — ${s.hp} HP — BLOCK OR BURN` : `${inc} INCOMING · ${s.hp} HP · ${s.block} BLOCK`;
-  rr(g, 308, 126, 704, 66, 12); g.fillStyle = inc >= s.hp ? '#d81f30' : 'rgba(12,10,30,.88)'; g.fill();
+  rr(g, 268, 122, 784, 74, 12); g.fillStyle = inc >= s.hp ? '#d81f30' : 'rgba(12,10,30,.88)'; g.fill();
   g.strokeStyle = '#ffe9a8'; g.lineWidth = 3; g.stroke();
-  txt(g, head, 660, 160, 32, '#fff', 'center');
+  txt(g, head, 660, 160, 37, '#fff', 'center');
 
   heroFigure(g, s);
 
@@ -879,18 +882,18 @@ export function render(g, s) {
       const per = Math.floor(sel.dmg * (target.vuln ? 1.5 : 1)) + 1;
       const total = per * (sel.hits || 1);
       const math = sel.hits ? `${sel.name} ${per}×${sel.hits}=${total}${total >= target.hp ? ` LETHAL +${total - target.hp}` : ''}` : `${sel.name} ${total} DMG`;
-      rr(g, 228, 230, 824, 70, 14); g.fillStyle = '#fff3cf'; g.fill();
+      rr(g, 178, 228, 924, 78, 14); g.fillStyle = '#fff3cf'; g.fill();
       g.strokeStyle = '#d81f30'; g.lineWidth = 4; g.stroke();
-      txt(g, math, 640, 266, 40, '#8a1220', 'center');
+      txt(g, math, 640, 268, 47, '#8a1220', 'center');
     }
   }
-  chip(g, 34, 140, 'ENCORE METER: full = next card x2', GOLD);
+  chip(g, 34, 140, 'ENCORE full = next x2', GOLD);
   // content counts + forecast rail (right) + combat log rail (left)
   chip(g, 468, 104, '7 ACTS · 44 CARDS · 13 RELICS · 3 BOSSES', GOLD);
   rr(g, 1096, 244, 168, 160, 12); g.fillStyle = 'rgba(10,10,24,.88)'; g.fill();
   g.strokeStyle = 'rgba(240,192,64,.7)'; g.lineWidth = 2; g.stroke();
   txt(g, 'FORECAST', 1180, 268, 17, GOLD, 'center');
-  txt(g, `INCOMING ${inc}`, 1180, 298, 19, RED, 'center');
+  txt(g, `INCOMING ${inc}`, 1180, 298, 23, RED, 'center');
   txt(g, `BLOCK ${s.block}`, 1180, 326, 18, TEAL, 'center');
   txt(g, inc > s.block ? `NET −${inc - s.block} HP` : 'FULLY BLOCKED', 1180, 352, 18, inc > s.block ? '#ff9a8a' : TEAL, 'center');
   txt(g, s.station >= 6 ? 'FINAL ACT' : 'NEXT: ACT VI', 1180, 374, 15, DIM, 'center');
